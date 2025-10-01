@@ -1,0 +1,55 @@
+# Привязка для ops-user
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: ops-binding
+subjects:
+- kind: ServiceAccount
+  name: ops-user
+  namespace: default
+roleRef:
+  kind: ClusterRole
+  name: ops-role
+  apiGroup: rbac.authorization.k8s.io
+---
+# Привязка для dev-user
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: dev-binding
+subjects:
+- kind: ServiceAccount
+  name: dev-user
+  namespace: default
+roleRef:
+  kind: ClusterRole
+  name: dev-role
+  apiGroup: rbac.authorization.k8s.io
+---
+# Привязка для watcher-user
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: watcher-binding
+subjects:
+- kind: ServiceAccount
+  name: watcher-user
+  namespace: default
+roleRef:
+  kind: ClusterRole
+  name: watcher-role
+  apiGroup: rbac.authorization.k8s.io
+---
+# Привязка для ops2-user
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: ops2-binding
+subjects:
+- kind: ServiceAccount
+  name: ops2-user
+  namespace: default
+roleRef:
+  kind: ClusterRole
+  name: ops2-role
+  apiGroup: rbac.authorization.k8s.io
